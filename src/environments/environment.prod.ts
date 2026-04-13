@@ -1,4 +1,4 @@
 export const environment = {
     production: true,
-    apiUrl: 'https://foodordering-api-rohith.azurewebsites.net/api'
+    apiUrl: 'https://burntbrottabackendapplication-dshxgefvcbgygpaj.centralindia-01.azurewebsites.net/api'
 };

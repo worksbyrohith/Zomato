@@ -27,6 +27,16 @@ export class AuthService {
     return this.userRoleSubject.value;
   }
 
+  getUserId(): number | null {
+    const rawUserId = localStorage.getItem('user_id');
+    if (!rawUserId) {
+      return null;
+    }
+
+    const parsedUserId = Number(rawUserId);
+    return Number.isNaN(parsedUserId) ? null : parsedUserId;
+  }
+
   private getRoleFromLocalStorage(): string | null {
     return localStorage.getItem('user_role');
   }
@@ -36,6 +46,7 @@ export class AuthService {
       map(response => {
         localStorage.setItem('jwt_token', response.token);
         localStorage.setItem('user_role', response.role);
+        localStorage.setItem('user_id', response.userId.toString());
         this.userRoleSubject.next(response.role);
         return response;
       })
@@ -49,6 +60,7 @@ export class AuthService {
   logout(): void {
     localStorage.removeItem('jwt_token');
     localStorage.removeItem('user_role');
+    localStorage.removeItem('user_id');
     this.userRoleSubject.next(null);
   }
 }
